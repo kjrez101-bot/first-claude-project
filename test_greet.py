@@ -1,4 +1,4 @@
-from greet import greet
+from greet import greet, greet_many
 
 
 def test_greet_basic():
@@ -11,3 +11,11 @@ def test_greet_empty_raises():
         assert False, "expected ValueError"
     except ValueError:
         pass
+
+
+def test_greet_many():
+    assert greet_many(["Alice", "Bob"]) == ["Hello, Alice!", "Hello, Bob!"]
+
+
+def test_greet_many_empty_list():
+    assert greet_many([]) == []
