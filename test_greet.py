@@ -6,11 +6,15 @@ def test_greet_basic():
 
 
 def test_greet_empty_raises():
-    try:
+    import pytest
+    with pytest.raises(ValueError):
         greet("")
-        assert False, "expected ValueError"
-    except ValueError:
-        pass
+
+
+def test_greet_many_raises_on_empty_name():
+    import pytest
+    with pytest.raises(ValueError):
+        greet_many(["Alice", ""])
 
 
 def test_greet_many():
