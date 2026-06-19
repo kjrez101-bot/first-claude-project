@@ -5,5 +5,10 @@ def greet(name: str) -> str:
     return f"Hello, {name}!"
 
 
+def greet_many(names: list[str]) -> list[str]:
+    """Return a greeting for each name in the list."""
+    return [greet(name) for name in names]
+
+
 if __name__ == "__main__":
     print(greet("World"))
